@@ -32,10 +32,7 @@ on-run-end:
     {% if flags.WHICH in ["seed", "build"] %}
       {{ audit_helper_ext.clone_schema(source_schema="audit_helper_ext_seed") }}
     {% endif %}
-  - > # duckdb rolls the clone back otherwise; only `seed` holds a transaction open here
-    {% if target.type == "duckdb" and flags.WHICH == "seed" %}
-      commit
-    {% endif %}
+  - "{{ commit_open_duckdb_transaction() }}"
 
 seeds:
   audit_helper_ext_test:
@@ -88,3 +85,4 @@ vars:
 flags:
   dbt_sqlserver_use_dbt_transactions: true
   dbt_sqlserver_use_native_string_types: true
+  duckdb_float_as_double: true

@@ -31,7 +31,7 @@ macros:
         type: optional[string]
         description: Optional extra projection appended after the columns (e.g. a surrogate key expression).
       - name: column_specs
-        type: optional[list]
+        type: optional[list[dict[string, any]]]
         description: |
           Column specs from `get_column_specs`, carrying any custom column expressions
           configured on the model. When given, `spec.select` is projected verbatim (already

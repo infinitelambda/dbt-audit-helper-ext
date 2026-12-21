@@ -56,13 +56,13 @@ macros:
         type: relation
         description: The dbt relation to compare against.
       - name: primary_keys
-        type: string | list[string]
+        type: any
         description: |
           The primary key of the model. Used to sort unmatched results for row-by-row validation.
           Must be unique and never null in both relations, otherwise the join won't work as
           expected. Accepts `column_a`, `column_a,column_b`, or `["column_a", "column_b"]`.
       - name: columns_to_compare
-        type: string | list[string]
+        type: any
         description: |
           Columns you want to see the conflicting values for. Accepts `column_a`,
           `column_a,column_b`, or `["column_a", "column_b"]`.
@@ -79,7 +79,7 @@ macros:
         type: optional[string]
         description: WHERE clause applied to the dbt side before comparing.
       - name: column_specs
-        type: optional[list]
+        type: optional[list[dict[string, any]]]
         description: |
           Column specs from `audit_helper_ext.get_column_specs`, used to project columns through
           the expressions configured in `audit_helper__custom_column_expressions`. Specs may cover

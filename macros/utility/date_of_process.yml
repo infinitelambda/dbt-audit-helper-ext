@@ -37,13 +37,13 @@ macros:
       - If no previous date exists, warns and uses the current date
     arguments:
       - name: format
-        type: boolean
+        type: bool
         description: |
           When set to `true`, converts date from YYYY-MM-DD format to YYYYMMDD format.
           Only applies when the date matches the YYYY-MM-DD pattern.
           Defaults to `false`.
       - name: use_prev
-        type: boolean
+        type: bool
         description: |
           When set to `true`, returns the previous date from the `audit_helper__allowed_date_of_processes` list.
           Requires `audit_helper__allowed_date_of_processes` to be configured.

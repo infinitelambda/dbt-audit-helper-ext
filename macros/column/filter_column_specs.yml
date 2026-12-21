@@ -16,7 +16,7 @@ macros:
 
     arguments:
       - name: column_specs
-        type: optional[list]
+        type: optional[list[dict[string, any]]]
         description: Column specs from `audit_helper_ext.get_column_specs`. Empty or none yields all-bare specs.
       - name: columns
         type: list[string]

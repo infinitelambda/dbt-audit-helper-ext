@@ -85,3 +85,7 @@ macros:
           the `audit_helper__old_identifier_naming_convention` variable.
           Should contain `pattern` and `replacement` keys for regex substitution.
           Defaults to `none`, which uses the global variable if available.
+      - name: package_name
+        type: optional[string]
+        description: |
+          Optional package to scope the lookup to. Defaults to `none` (search every package).
