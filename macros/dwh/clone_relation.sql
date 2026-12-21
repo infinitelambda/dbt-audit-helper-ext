@@ -60,7 +60,9 @@
         {% do audit_helper_ext.create_or_replace_table_as(relation=dbt_relation, sql=sql, config=dbt_config) %}
     {% elif copy_mode == 'clone' %}
         {% set is_iceberg = audit_helper_ext.is_iceberg_table(source_relation) %}
-        {% do audit_helper_ext.clone_object(object_name=dbt_relation, source_object_name=source_relation, replace=true, is_iceberg=is_iceberg) %}
+        {# Snowflake refuses to clone a transient table into a permanent one #}
+        {% set object_type = 'transient table' if audit_helper_ext.is_transient_table(source_relation) else 'table' %}
+        {% do audit_helper_ext.clone_object(object_name=dbt_relation, source_object_name=source_relation, object_type=object_type, replace=true, is_iceberg=is_iceberg) %}
     {% endif %}
 
 {% endmacro %}

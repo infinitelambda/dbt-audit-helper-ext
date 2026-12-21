@@ -1,0 +1,10 @@
+macros:
+  - name: is_transient_table
+    description: |
+      Returns whether `relation` is a transient table. Only Snowflake has transient tables,
+      so every other adapter returns `false`. `clone_relation` uses it because Snowflake
+      refuses to clone a transient table into a permanent one.
+    arguments:
+      - name: relation
+        type: relation
+        description: The table to inspect.
