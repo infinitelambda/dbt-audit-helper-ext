@@ -21,10 +21,10 @@ macros:
         type: string
         description: Identifier of the source relation.
       - name: primary_keys
-        type: string | list[string]
+        type: any
         description: The primary key of the model. Must be unique and never null in both relations.
       - name: columns_to_compare
-        type: string | list[string]
+        type: any
         description: Columns you want to see the conflicting values for.
       - name: summarize
         type: optional[bool]

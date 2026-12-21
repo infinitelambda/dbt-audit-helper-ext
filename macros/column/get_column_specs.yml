@@ -26,13 +26,13 @@ macros:
 
     arguments:
       - name: a_relation
-        type: Relation
+        type: relation
         description: The source relation to get columns from
       - name: b_relation
-        type: Relation
+        type: relation
         description: The target relation (used to extract model name)
       - name: exclude_columns
-        type: list
+        type: list[string]
         description: List of column names to exclude (default=[])
       - name: package_name
         type: string

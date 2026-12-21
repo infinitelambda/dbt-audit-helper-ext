@@ -16,7 +16,7 @@ macros:
           query that returns validation results or comparison data.
 
       - name: summarize
-        type: boolean
+        type: bool
         description: |
           Controls the output format of audit results:
           - `true` (default): Prints a summarized view of the results
